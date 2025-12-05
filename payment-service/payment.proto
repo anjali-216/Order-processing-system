@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package payment;
+
+service PaymentService {
+  rpc ProcessPayment (PaymentRequest) returns (PaymentResponse) {}
+}
+
+message PaymentRequest {
+  double amount = 1;
+  string userId = 2;
+}
+
+message PaymentResponse {
+  bool success = 1;
+  string transactionId = 2;
+  double amount = 3;
+  string message = 4;
+}

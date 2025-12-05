@@ -1,0 +1,13 @@
+{
+    "name": "inventory-service",
+    "version": "1.0.0",
+    "description": "Inventory Service - RabbitMQ Consumer",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "amqplib": "^0.10.3",
+        "mongodb": "^6.6.0"
+    }
+}

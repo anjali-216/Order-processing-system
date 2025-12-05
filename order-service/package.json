@@ -1,0 +1,16 @@
+{
+    "name": "order-service",
+    "version": "1.0.0",
+    "description": "Order Service for Order Processing System",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "@grpc/grpc-js": "^1.14.2",
+        "@grpc/proto-loader": "^0.8.0",
+        "amqplib": "^0.10.3",
+        "mongodb": "^6.6.0"
+    }
+    
+}

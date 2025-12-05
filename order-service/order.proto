@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package order;
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (CreateOrderResponse) {}
+  rpc GetOrder (GetOrderRequest) returns (GetOrderResponse) {}
+  rpc ListOrders (ListOrdersRequest) returns (ListOrdersResponse) {}
+}
+
+message OrderItem {
+  int32 productId = 1;
+  int32 quantity = 2;
+}
+
+message CreateOrderRequest {
+  string userId = 1;
+  repeated OrderItem items = 2;
+}
+
+message PaymentResult {
+  bool success = 1;
+  string transactionId = 2;
+  double amount = 3;
+  string message = 4;
+}
+
+message InventoryItemResult {
+  int32 productId = 1;
+  int32 quantity = 2;
+  bool success = 3;
+  string message = 4;
+}
+
+message InventoryResult {
+  bool success = 1;
+  repeated InventoryItemResult results = 2;
+}
+
+message Order {
+  string id = 1;
+  string userId = 2;
+  repeated OrderItem items = 3;
+  double amount = 4;
+  string status = 5;
+  string createdAt = 6;
+  string updatedAt = 7;
+}
+
+message CreateOrderResponse {
+  bool success = 1;
+  Order order = 2;
+  PaymentResult payment = 3;
+  InventoryResult inventory = 4;
+  string error = 5;
+}
+
+message GetOrderRequest {
+  string orderId = 1;
+}
+
+message GetOrderResponse {
+  Order order = 1;
+  string error = 2;
+}
+
+message ListOrdersRequest {
+  // Empty for now, can add filters later
+}
+
+message ListOrdersResponse {
+  int32 count = 1;
+  repeated Order orders = 2;
+}

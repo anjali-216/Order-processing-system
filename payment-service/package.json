@@ -1,0 +1,13 @@
+{
+    "name": "payment-service",
+    "version": "1.0.0",
+    "description": "Payment Service for Order Processing System",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "@grpc/grpc-js": "^1.10.0",
+        "@grpc/proto-loader": "^0.7.10"
+    }
+}
